@@ -1,0 +1,19 @@
+
+@if (products$ | async; as products) {
+    @if (products.length > 0) {
+        <div class="caption">
+            <h1>Productos</h1>
+            <a routerLink="new">Nuevo producto</a>
+        </div>
+
+        <ul class="pill-group">
+            @for (product of products | sort; track product.id) {
+                <li class="pill">
+                    <a [routerLink]="[product.id]">{{ product.title }}</a>
+                </li>
+            } @empty {
+                <p>No hay productos.</p>
+            }
+        </ul>
+    }
+}

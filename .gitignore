@@ -1,3 +1,4 @@
+
 # See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
 # Compiled output
@@ -8,8 +9,28 @@
 
 # Node
 /node_modules
-npm-debug.log
-yarn-error.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tgz
+
+# TypeScript incremental build
+*.tsbuildinfo
+
+# Angular & build caches
+/.angular
+/.angular/cache
+/.sass-cache
+.cache
+.parcel-cache/
+
+# Coverage and test output
+/coverage
+.nyc_output/
+testem.log
+libpeerconnection.log
+__screenshots__/
+/e2e/report/
 
 # IDEs and editors
 .idea/
@@ -28,15 +49,21 @@ yarn-error.log
 !.vscode/extensions.json
 .history/*
 
+# Environment / secrets (dotenv, local env overrides)
+.env
+.env.*
+.env.local
+src/environments/*.local.*
+*.local.ts
+
 # Miscellaneous
-/.angular/cache
-.sass-cache/
 /connect.lock
-/coverage
-/libpeerconnection.log
-testem.log
 /typings
-__screenshots__/
+*.log
+
+# System/process
+*.pid
+*.seed
 
 # System files
 .DS_Store

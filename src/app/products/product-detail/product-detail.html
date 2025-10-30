@@ -1,0 +1,32 @@
+@if (currentProduct(); as product) {
+<p>Producto seleccionado:
+  <strong>{{ product.title }}</strong>
+</p>
+<p>{{ product.price | currency: 'EUR' }}</p>
+<!-- formulario de actualización -->
+<form (ngSubmit)="changePrice(product)" #priceForm="ngForm">
+  <input type="number" placeholder="New price" appNumeric name="price" required min="1" appPriceMaximum threshold="500"
+    #priceCtrl="ngModel" [(ngModel)]="price" />
+  <button class="secondary" type="submit" [disabled]="priceForm.invalid">
+    Actualizar
+  </button>
+  @if (priceCtrl.dirty && (priceCtrl.invalid || priceCtrl.hasError('min'))) {
+  <span class="help-text">Introduzca un precio válido.</span>
+  }
+  @if (priceCtrl.dirty && priceCtrl.hasError('priceMaximum')) {
+  <span class="help-text">El precio debe ser menor o igual a 500€.</span>
+  }
+</form>
+<div class="pill-group">
+  <p class="pill">{{ product.category }}</p>
+</div>
+<div class="button-group">
+  @if (authService.isLoggedIn()) {
+  <button (click)="addToCart(product.id)">Añadir al carrito</button>
+  @if (showAddedMessage()) {
+  <p class="success-message">✓Producto añadido al carrito!</p>
+  }
+  }
+  <button class="delete" (click)="remove(product)">Borrar producto</button>
+</div>
+}
